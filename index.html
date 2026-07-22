@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will you be my girlfriend?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #f3e8ff;
+            font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+            overflow: hidden;
+            color: #6a1b9a;
+        }
+
+        /* Abstract shapes for background decoration */
+        .bg-shapes {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 10s infinite ease-in-out;
+        }
+        .shape1 { width: 150px; height: 150px; top: -50px; left: -50px; animation-delay: 0s; }
+        .shape2 { width: 100px; height: 100px; bottom: 10%; right: -20px; animation-delay: -3s; }
+        .shape3 { width: 60px; height: 60px; top: 20%; right: 15%; animation-delay: -6s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            width: 90vw;
+            max-width: 500px;
+            box-sizing: border-box;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s;
+            visibility: visible;
+            z-index: 10;
+        }
+
+        .container.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -45%) scale(0.95);
+            pointer-events: none;
+        }
+
+        .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 4px 15px rgba(106, 27, 154, 0.2);
+            line-height: 1;
+        }
+
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 2.5rem;
+            line-height: 1.2;
+        }
+
+        .buttons-wrapper {
+            position: relative;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 1.2rem;
+            font-weight: 700;
+            padding: 12px 36px;
+            border-radius: 999px;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 15px rgba(156, 39, 176, 0.2);
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn.yes {
+            background-color: #9c27b0;
+            color: white;
+            border: 2px solid #9c27b0;
+            transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+        }
+
+        .btn.yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(156, 39, 176, 0.3);
+            background-color: #7b1fa2;
+            border-color: #7b1fa2;
+        }
+
+        .btn.yes:active {
+            transform: translateY(1px);
+        }
+
+        .btn.no {
+            background-color: #ffffff;
+            color: #9c27b0;
+            border: 2px solid #9c27b0;
+            z-index: 100;
+            touch-action: none; 
+        }
+
+        /* Prevent text selection */
+        * {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .media-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .media-section img, .reveal-video {
+            border-radius: 16px;
+            border: 3px solid #e1bee7;
+            box-shadow: 0 4px 15px rgba(106, 27, 154, 0.2);
+            display: block;
+        }
+
+        .hero-pic {
+            width: 85%;
+            max-width: 420px;
+            height: auto;
+        }
+
+        .duo-pics {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 860px;
+        }
+
+        .duo-pics img {
+            flex: 1 1 300px;
+            width: 100%;
+            max-width: 420px;
+            height: auto;
+        }
+
+        .grid-pics {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .grid-pics img {
+            flex: 1 1 40%;
+            min-width: 150px;
+            max-width: 250px;
+            height: auto;
+        }
+
+        .reveal-video {
+            width: 90%;
+            max-width: 600px;
+            outline: none;
+        }
+
+        #reveal-container {
+            top: 2rem;
+            transform: translateX(-50%);
+            padding-bottom: 3rem;
+        }
+
+        #reveal-container.hidden {
+            transform: translateX(-50%) scale(0.95);
+        }
+
+        body.scrollable, html.scrollable {
+            overflow: auto;
+            overflow-x: hidden;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .btn {
+                padding: 10px 28px;
+                font-size: 1.1rem;
+            }
+            .icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-shapes">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="container" id="question-container">
+        <div class="icon">💜</div>
+        <h1>Will u be my girlfriend?</h1>
+        <div class="buttons-wrapper" id="buttons-wrapper">
+            <button id="yes-btn" class="btn yes">Yes</button>
+            <button id="no-btn" class="btn no">No</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="reveal-container">
+        <div class="icon pulse">💜</div>
+        <h1>yay! i knew you'd say yes 🎉</h1>
+        <div class="media-section">
+            <img src="pic1.gif" alt="Photo 1" class="hero-pic">
+            
+            <div class="duo-pics">
+                <img src="pic2.gif" alt="Photo 2">
+                <img src="pic3.gif" alt="Photo 3">
+            </div>
+
+            <div class="grid-pics">
+                <img src="pic4.jpeg" alt="Photo 4">
+                <img src="pic5.jpeg" alt="Photo 5">
+                <img src="pic6.jpeg" alt="Photo 6">
+                <img src="pic7.jpeg" alt="Photo 7">
+            </div>
+
+            <video src="video1.mp4" controls class="reveal-video"></video>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const qContainer = document.getElementById('question-container');
+        const rContainer = document.getElementById('reveal-container');
+
+        function triggerAntigravity(e) {
+            if (e && e.type === 'touchstart') {
+                e.preventDefault();
+            }
+
+            if (noBtn.style.position !== 'fixed') {
+                const rect = noBtn.getBoundingClientRect();
+                
+                // Add a placeholder to keep layout exactly the same
+                const placeholder = document.createElement('div');
+                placeholder.style.width = rect.width + 'px';
+                placeholder.style.height = rect.height + 'px';
+                noBtn.parentNode.insertBefore(placeholder, noBtn);
+                
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = rect.left + 'px';
+                noBtn.style.top = rect.top + 'px';
+                noBtn.style.margin = '0';
+                
+                noBtn.offsetHeight; // force reflow
+                
+                // Add smooth transition for movement
+                noBtn.style.transition = 'left 0.4s ease, top 0.4s ease';
+            }
+
+            const btnW = noBtn.offsetWidth;
+            const btnH = noBtn.offsetHeight;
+            
+            const padding = 20;
+            const maxX = Math.max(0, window.innerWidth - btnW - padding * 2);
+            const maxY = Math.max(0, window.innerHeight - btnH - padding * 2);
+            
+            const newX = padding + Math.random() * maxX;
+            const newY = padding + Math.random() * maxY;
+
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        noBtn.addEventListener('mouseenter', triggerAntigravity);
+        noBtn.addEventListener('touchstart', triggerAntigravity, { passive: false });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            triggerAntigravity(e);
+        });
+
+        yesBtn.addEventListener('click', () => {
+            qContainer.classList.add('hidden');
+            rContainer.classList.remove('hidden');
+            noBtn.style.display = 'none';
+            document.body.classList.add('scrollable');
+            document.documentElement.classList.add('scrollable');
+        });
+
+    </script>
+</body>
+</html>
